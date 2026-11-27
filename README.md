@@ -98,26 +98,27 @@ Helpers for [herdr](https://herdr.dev) are defined in [`dotfiles.templates/herdr
 
 Aliases are defined in [`dotfiles.templates/.claude/.bashrc.template`](./dotfiles.templates/.claude/.bashrc.template). Run `onboard` and pick `ai-config` → `claude` to source them into `~/.bashrc` / `~/.zshrc`.
 
-Names are built from three parts — `<session><tier><permission>`:
+Names are built from three parts — `c<tier><permission>`:
 
 | Part | Value | Meaning |
 | --- | --- | --- |
-| session | `c` / `t` | single session / teammate session (`--teammate-mode tmux` inside tmux, `in-process` otherwise) |
-| tier | `p` / `o` / `f` / `s` | `opusplan` / opus / fable / sonnet |
+| prefix | `c` | claude |
+| tier | `p` / `o` / `f` / `s` / `h` | `opusplan` / opus / fable / sonnet / haiku |
 | permission | `asp` / `dsp` | `--permission-mode auto` / `--dangerously-skip-permissions` |
 
-So `csasp` is a single sonnet session with auto permissions, and `tfdsp` is a fable teammate session that skips permission prompts. Every alias sets `CLAUDE_CODE_NO_FLICKER=1`; the `t*` ones also set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`.
+So `csasp` is a sonnet session with auto permissions, and `cfdsp` is a fable session that skips permission prompts. Every alias sets `CLAUDE_CODE_NO_FLICKER=1`.
 
 | | `asp` (auto) | `dsp` (skip) |
 | --- | --- | --- |
-| plan — opusplan | `cpasp` / `tpasp` | `cpdsp` / `tpdsp` |
-| opus | `coasp` / `toasp` | `codsp` / `todsp` |
-| fable | `cfasp` / `tfasp` | `cfdsp` / `tfdsp` |
-| sonnet | `csasp` / `tsasp` | `csdsp` / `tsdsp` |
+| plan — opusplan | `cpasp` | `cpdsp` |
+| opus | `coasp` | `codsp` |
+| fable | `cfasp` | `cfdsp` |
+| sonnet | `csasp` | `csdsp` |
+| haiku | `chasp` | — (haiku does not support `--dangerously-skip-permissions`) |
 
 ## 1M context
 
-The aliases pass a plain model name, with no `[1m]` suffix, because all four already resolve to a 1M context window — measured, not assumed:
+The opusplan / opus / fable / sonnet aliases pass a plain model name, with no `[1m]` suffix, because all four already resolve to a 1M context window — measured, not assumed:
 
 | `--model` | resolves to | context window |
 | --- | --- | --- |
@@ -129,8 +130,6 @@ The aliases pass a plain model name, with no `[1m]` suffix, because all four alr
 `[1m]` earns its place when you pin a **version** instead of an alias — there the default is the small window: `claude-opus-4-6` gets 200K, `claude-opus-4-6[1m]` gets 1M. A version pin is the usual reason a session feels unexpectedly short. It composes with `ANTHROPIC_DEFAULT_OPUS_MODEL`, so `ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-4-6` plus `--model "opus[1m]"` resolves to `claude-opus-4-6[1m]` at 1M.
 
 Two traps if you do write it: `[1m]` is a glob pattern in zsh, so the model argument must be quoted or the command dies with `no matches found`; and 1M is account-gated, so where it isn't granted `[1m]` fails with "not available for your account" while the bare alias would have run. `CLAUDE_CODE_DISABLE_1M_CONTEXT` also turns the suffix off. See [model-config#extended-context-with-1m](https://code.claude.com/docs/en/model-config#extended-context-with-1m).
-
-Porting to PowerShell: drop the `--teammate-mode` line — tmux is not available on Windows.
 
 # GIT alias
 
