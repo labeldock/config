@@ -116,6 +116,8 @@ So `csasp` is a sonnet session with auto permissions, and `cfdsp` is a fable ses
 | sonnet | `csasp` | `csdsp` |
 | haiku | `chasp` | — (haiku does not support `--dangerously-skip-permissions`) |
 
+**Windows PowerShell** — the same aliases, plus `pswin` / `pstab` (open a new pwsh window / Windows Terminal tab at the current or given directory), live in [`windows/code-alias.ps1`](./windows/code-alias.ps1). Run `windows/code-alias-setup.cmd` to see what is linked, what changed and what is left over in your profiles, then link the file into the PowerShell 7 and Windows PowerShell 5.1 profiles and clean up old definitions (backups are kept). The profiles point at the repo file, so `git pull` updates the aliases.
+
 ## 1M context
 
 The opusplan / opus / fable / sonnet aliases pass a plain model name, with no `[1m]` suffix, because all four already resolve to a 1M context window — measured, not assumed:
